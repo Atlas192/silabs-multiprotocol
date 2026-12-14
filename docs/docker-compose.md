@@ -33,7 +33,7 @@ stack to your environment without editing the compose file.
 - A built image of this project:
 
   ```bash
-  docker build --platform linux/arm64 -t silabs-multiprotocol:v2026.6.1 .
+  docker build --platform linux/arm64 -t silabs-multiprotocol:v2026.6.2 .
   ```
 
   (`pull_policy: never` below assumes a **locally built** image — nothing is
@@ -52,7 +52,7 @@ stack to your environment without editing the compose file.
 | Variable           | Default (if unset)          | Meaning                                                       |
 |--------------------|-----------------------------|---------------------------------------------------------------|
 | `TZ`               | `Europe/Berlin`             | Timezone for all containers                                   |
-| `SILABS_IMAGE_TAG` | `v2026.6.1`                 | Tag of the locally built multiprotocol image                  |
+| `SILABS_IMAGE_TAG` | `v2026.6.2`                 | Tag of the locally built multiprotocol image                  |
 | `USB_DEVICE_ID`    | **required, no default**    | `/dev/serial/by-id/` identifier of your dongle (stable across reboots) |
 | `CPCD_CONF`        | `./multipan/cpcd.conf`     | Host path of the CPCd configuration                           |
 | `ZIGBEED_CONF`     | `./multipan/zigbeed.conf`   | Host path of the zigbeed configuration                         |
@@ -125,7 +125,7 @@ services:
   # MultiPan - SONOFF Dongle Lite MG21
   #--------------------------------------------------------------------------------------------#
   silabs-multiprotocol:
-    image: silabs-multiprotocol:${SILABS_IMAGE_TAG:-v2026.6.1}
+    image: silabs-multiprotocol:${SILABS_IMAGE_TAG:-v2026.6.2}
     pull_policy: never
     restart: unless-stopped
     environment:
@@ -181,7 +181,7 @@ Place next to `docker-compose.yml`:
 TZ=Europe/Berlin
 
 # --- Multiprotocol image ------------------------------------------------------
-SILABS_IMAGE_TAG=v2026.6.1
+SILABS_IMAGE_TAG=v2026.6.2
 
 # --- USB dongle (find yours with: ls /dev/serial/by-id/) ----------------------
 USB_DEVICE_ID=usb-Silicon_Labs_Sonoff_ZBDongle...-if00-port0

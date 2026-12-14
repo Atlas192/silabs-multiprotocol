@@ -5,9 +5,9 @@ Debian Bookworm based container for the Silicon Labs Multiprotocol solution
 [S6-Overlay](https://github.com/just-containers/s6-overlay), targeting the
 Sonoff Dongle Lite MG21 / EFR32MG21 (and other EFR32MG2x co-processors).
 
-- **Dockerfile version:** 0.9.2
-- **Silicon Labs SDK (sisdk-release):** `v2026.6.1`
-- **S6-Overlay:** `3.2.3.1`
+- **Dockerfile version:** 0.9.3
+- **Silicon Labs SDK (sisdk-release):** `v2026.6.2`
+- **S6-Overlay:** `3.2.3.2`
 - **Base image:** `debian:bookworm-slim`
 
 ---
@@ -76,9 +76,9 @@ Everything in this container is built from official, published upstream
 artifacts. No code is compiled at image build time; only Debian packages and
 release tarballs are downloaded and installed.
 
-### Silicon Labs `sisdk-release` v2026.6.1
+### Silicon Labs `sisdk-release` v2026.6.2
 
-Source: <https://github.com/SiliconLabsSoftware/sisdk-release/releases/tag/v2026.6.1>
+Source: <https://github.com/SiliconLabsSoftware/sisdk-release/releases/tag/v2026.6.2>
 (asset `debian-bookworm.zip`, ~9.4 MB)
 
 The Dockerfile downloads `debian-bookworm.zip` from this release and installs
@@ -105,9 +105,9 @@ Upstream projects behind these packages:
   (<https://github.com/SiliconLabs/simplicity_sdk>).
 - **Package install guide:** <https://docs.silabs.com/openthread/latest/multiprotocol-solution-linux/running-multiprotocol-with-packages>
 
-### S6-Overlay v3.2.3.1
+### S6-Overlay v3.2.3.2
 
-Source: <https://github.com/just-containers/s6-overlay/releases/tag/v3.2.3.1>
+Source: <https://github.com/just-containers/s6-overlay/releases/tag/v3.2.3.2>
 (`s6-overlay-noarch.tar.xz` + `s6-overlay-<arch>.tar.xz`)
 
 ### Base image
@@ -343,15 +343,15 @@ before the symlink is created.
 ## Building
 
 ```bash
-docker build --platform linux/arm64 -t silabs-multiprotocol:v2026.6.1 .
+docker build --platform linux/arm64 -t silabs-multiprotocol:v2026.6.2 .
 ```
 
 Build arguments (override with `--build-arg`):
 
 | Arg                    | Default     | Description                     |
 |------------------------|-------------|---------------------------------|
-| `SISDK_VERSION`        | `v2026.6.1` | sisdk-release tag               |
-| `S6_OVERLAY_VERSION`   | `3.2.3.1`   | S6-Overlay release              |
+| `SISDK_VERSION`        | `v2026.6.2` | sisdk-release tag               |
+| `S6_OVERLAY_VERSION`   | `3.2.3.2`   | S6-Overlay release              |
 
 `TARGETARCH`/`TARGETVARIANT` are provided automatically by BuildKit.
 
@@ -371,7 +371,7 @@ docker run -d \
   -v ./cpcd.conf:/etc/cpcd.conf:ro \
   -v ./zigbeed.conf:/usr/local/etc/zigbeed.conf:ro \
   -v ./otbr-agent:/etc/default/otbr-agent:ro \
-  silabs-multiprotocol:v2026.6.1
+  silabs-multiprotocol:v2026.6.2
 ```
 
 Then point Zigbee2MQTT at `tcp://<host>:9627` and manage Thread via
