@@ -5,8 +5,8 @@ Debian Bookworm based container for the Silicon Labs Multiprotocol solution
 [S6-Overlay](https://github.com/just-containers/s6-overlay), targeting the
 Sonoff Dongle Lite MG21 / EFR32MG21 (and other EFR32MG2x co-processors).
 
-- **Dockerfile version:** 0.9.3
-- **Silicon Labs SDK (sisdk-release):** `v2026.6.2`
+- **Dockerfile version:** 0.9.4
+- **Silicon Labs SDK (sisdk-release):** `v2026.12.0`
 - **S6-Overlay:** `3.2.3.2`
 - **Base image:** `debian:bookworm-slim`
 
@@ -76,20 +76,26 @@ Everything in this container is built from official, published upstream
 artifacts. No code is compiled at image build time; only Debian packages and
 release tarballs are downloaded and installed.
 
-### Silicon Labs `sisdk-release` v2026.6.2
+### Silicon Labs `sisdk-release` v2026.12.0
 
-Source: <https://github.com/SiliconLabsSoftware/sisdk-release/releases/tag/v2026.6.2>
-(asset `debian-bookworm.zip`, ~9.4 MB)
+Source: <https://github.com/SiliconLabsSoftware/sisdk-release/releases/tag/v2026.12.0>
+(asset `debian-bookworm.zip`, ~17.8 MB)
 
 The Dockerfile downloads `debian-bookworm.zip` from this release and installs
-the following packages (exact versions shipped in that asset):
+the following packages (exact `.deb` versions are those shipped in that
+asset; the Dockerfile automatically picks the newest matching-arch package
+via `sort -V | tail -n 1`):
 
-| Package        | Version  | Purpose                                                      |
-|----------------|----------|--------------------------------------------------------------|
-| `libcpc3`      | 4.8.0    | CPC (Co-Processor Communication) client library              |
-| `cpcd`         | 4.8.0    | CPC daemon — multiplexes the co-processor bus between clients |
-| `ot-br-posix`  | 3.1.1.0  | OpenThread Border Router (`otbr-agent`, `ot-ctl`, `otbr-web`) |
-| `zigbeed`      | 9.1.1    | Zigbee daemon — EZSP endpoint over CPC                        |
+| Package        | Version   | Purpose                                                      |
+|----------------|-----------|--------------------------------------------------------------|
+| `libcpc3`      | see asset | CPC (Co-Processor Communication) client library              |
+| `cpcd`         | see asset | CPC daemon — multiplexes the co-processor bus between clients |
+| `ot-br-posix`  | OT 3.2.0  | OpenThread Border Router (`otbr-agent`, `ot-ctl`, `otbr-web`) |
+| `zigbeed`      | see asset | Zigbee daemon — EZSP endpoint over CPC                        |
+
+The `ot-br-posix` package in this release is built against the Silicon Labs
+OpenThread stack of Simplicity SDK 2026.12 (OpenThread 3.2.0, released
+Dec 21, 2026).
 
 Upstream projects behind these packages:
 
@@ -99,8 +105,10 @@ Upstream projects behind these packages:
   Silicon Labs SDK under `openthread_stack/util/third_party/ot-br-posix`
   and built against the Silicon Labs OpenThread PAL
   (`protocol/openthread/platform-abstraction/posix/`). Per the Silicon Labs
-  OpenThread release notes, the fork is based on upstream `ot-br-posix`
-  through ancestor commit `717abf0dc` (OpenThread 3.1.1).
+  OpenThread release notes, the fork follows the upstream `ot-br-posix` of
+  the corresponding OpenThread release (OpenThread 3.2.0 for SDK 2026.12;
+  earlier releases were based on OpenThread 3.1.1, ancestor commit
+  `717abf0dc`).
 - **zigbeed:** built from the Zigbee stack of the Silicon Labs Simplicity SDK
   (<https://github.com/SiliconLabs/simplicity_sdk>).
 - **Package install guide:** <https://docs.silabs.com/openthread/latest/multiprotocol-solution-linux/running-multiprotocol-with-packages>
@@ -343,14 +351,14 @@ before the symlink is created.
 ## Building
 
 ```bash
-docker build --platform linux/arm64 -t silabs-multiprotocol:v2026.6.2 .
+docker build --platform linux/arm64 -t silabs-multiprotocol:v2026.12.0 .
 ```
 
 Build arguments (override with `--build-arg`):
 
 | Arg                    | Default     | Description                     |
 |------------------------|-------------|---------------------------------|
-| `SISDK_VERSION`        | `v2026.6.2` | sisdk-release tag               |
+| `SISDK_VERSION`        | `v2026.12.0` | sisdk-release tag               |
 | `S6_OVERLAY_VERSION`   | `3.2.3.2`   | S6-Overlay release              |
 
 `TARGETARCH`/`TARGETVARIANT` are provided automatically by BuildKit.
@@ -371,7 +379,7 @@ docker run -d \
   -v ./cpcd.conf:/etc/cpcd.conf:ro \
   -v ./zigbeed.conf:/usr/local/etc/zigbeed.conf:ro \
   -v ./otbr-agent:/etc/default/otbr-agent:ro \
-  silabs-multiprotocol:v2026.6.2
+  silabs-multiprotocol:v2026.12.0
 ```
 
 Then point Zigbee2MQTT at `tcp://<host>:9627` and manage Thread via
@@ -415,9 +423,9 @@ important distinction is between the build recipe and the built image:
 | This repository (Dockerfile, docs)| **MIT** ([LICENSE](LICENSE)) | Covers only this repo's own files |
 | `debian:bookworm-slim` + apt pkgs | DFSG-free (GPL, etc.) | via official Debian repos  |
 | `s6-overlay`                    | BSD-3-Clause       | permissive                      |
-| `libcpc3` / `cpcd` 4.8.0         | Silicon Labs MSLA  | **not** open source             |
-| `ot-br-posix` 3.1.1.0            | Silicon Labs MSLA  | **not** open source             |
-| `zigbeed` 9.1.1                  | Silicon Labs MSLA  | **not** open source             |
+| `libcpc3` / `cpcd`               | Silicon Labs MSLA  | **not** open source             |
+| `ot-br-posix`                    | Silicon Labs MSLA  | **not** open source             |
+| `zigbeed`                        | Silicon Labs MSLA  | **not** open source             |
 
 The **Silicon Labs Master Software License Agreement (MSLA)**
 (<https://www.silabs.com/about-us/legal/master-software-license-agreement>)

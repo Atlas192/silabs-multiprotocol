@@ -5,7 +5,7 @@
 # Basis: Debian Bookworm + S6-Overlay v3.2.3.2
 # Ziel: Sonoff Dongle Lite MG21 / EFR32MG21
 #
-# Version: 0.9.3
+# Version: 0.9.4
 # =============================================================================
 
 FROM debian:bookworm-slim
@@ -16,7 +16,7 @@ FROM debian:bookworm-slim
 
 LABEL maintainer="Atlas192"
 LABEL description="SiLabs Multiprotocol Container (OTBR + Zigbeed) für MG21 mit S6-Overlay"
-LABEL notes="Build: docker build --platform linux/arm64 -t silabs-multiprotocol:v2026.6.2 ."
+LABEL notes="Build: docker build --platform linux/arm64 -t silabs-multiprotocol:v2026.12.0 ."
 
 # -----------------------------------------------------------------------------
 # Persistente Daten
@@ -48,7 +48,7 @@ EXPOSE 9627
 ENV DOCKER=1
 
 ARG DEBIAN_FRONTEND=noninteractive
-ARG SISDK_VERSION=v2026.6.2
+ARG SISDK_VERSION=v2026.12.0
 ARG S6_OVERLAY_VERSION=3.2.3.2
 ARG TARGETARCH
 ARG TARGETVARIANT
